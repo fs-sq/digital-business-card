@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>デジタル名刺 | Your Name</title>
+    <!-- Tailwind CSS CDNを読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwindの設定：日本語フォントとカスタムカラーを設定
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#007bff', // メインカラー (信頼感のあるブルー)
+                        'text-dark': '#333333',
+                        'bg-light': '#f4f7f9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* スクロール時の動きをスムーズにする */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* アイコンの視認性を上げるためのカスタムCSS */
+        .icon-link {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .icon-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-bg-light min-h-screen flex items-center justify-center p-4 font-sans">
+
+    <!-- メインのデジタル名刺カード -->
+    <div class="w-full max-w-lg bg-white rounded-xl shadow-2xl overflow-hidden p-8 md:p-10 transform hover:scale-[1.01] transition duration-300">
+        
+        <!-- 1. ヘッダー/メイン情報 -->
+        <header class="text-center pb-6 border-b border-gray-100">
+            <!-- ロゴ画像を配置 (w-20 h-20にサイズダウン) -->
+            <!-- ユーザーのローカル絶対パス: "C:\Users\栄本 真一朗\Desktop\logo.png" -->
+            <!-- Web環境ではHTMLファイルと同じフォルダにある相対パス 'logo.png' を使用します。 -->
+            <img src="logo.png" 
+                 alt="ロゴ" 
+                 class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-gray-100 shadow object-cover"
+                 onerror="this.onerror=null; this.src='https://placehold.co/80x80/cccccc/000000?text=LOGO';" />
+            
+            <h1 class="text-3xl font-bold text-text-dark mb-1">【あなたの氏名】</h1>
+            <p class="text-xl font-medium text-primary-blue mb-4">Webエンジニア / テクニカルコンサルタント</p>
+            
+            <!-- キャッチコピー/専門性 -->
+            <p class="text-gray-600 italic">
+                「技術とビジネスをつなぎ、持続的な成長をサポートします。」
+            </p>
+        </header>
+
+        <!-- 2. 詳細情報とアクションボタン -->
+        <main class="py-6 space-y-6">
+            
+            <!-- お問い合わせ情報ブロック -->
+            <div class="space-y-3">
+                <h2 class="text-lg font-bold text-text-dark border-l-4 border-primary-blue pl-3 mb-4">CONTACT & LINK</h2>
+                
+                <!-- Eメール -->
+                <a href="mailto:your.email@example.com" class="flex items-center p-3 bg-bg-light rounded-lg hover:bg-gray-200 transition">
+                    <span class="text-primary-blue mr-3 text-xl">📧</span>
+                    <span class="text-text-dark font-medium">メールアドレス:</span>
+                    <span class="ml-auto text-gray-600 truncate">your.email@example.com</span>
+                </a>
+
+                <!-- 電話番号 (任意で追加) -->
+                <a href="tel:09012345678" class="flex items-center p-3 bg-bg-light rounded-lg hover:bg-gray-200 transition">
+                    <span class="text-primary-blue mr-3 text-xl">📞</span>
+                    <span class="text-text-dark font-medium">電話番号:</span>
+                    <span class="ml-auto text-gray-600">090-XXXX-XXXX</span>
+                </a>
+
+                <!-- ポートフォリオ/ウェブサイト -->
+                <a href="https://your-portfolio.com" target="_blank" class="flex items-center p-3 bg-bg-light rounded-lg hover:bg-gray-200 transition">
+                    <span class="text-primary-blue mr-3 text-xl">🔗</span>
+                    <span class="text-text-dark font-medium">ポートフォリオ:</span>
+                    <span class="ml-auto text-primary-blue hover:underline truncate">your-portfolio.com</span>
+                </a>
+            </div>
+
+            <!-- ソーシャルメディアアイコン (Font Awesome風のインラインSVGを使用) -->
+            <div class="flex justify-center space-x-6 pt-4 border-t border-gray-100">
+                <a href="https://linkedin.com/in/yourprofile" target="_blank" class="icon-link p-3 bg-white rounded-full shadow-lg border border-gray-200 text-gray-500 hover:text-primary-blue">
+                    <!-- LinkedIn Icon SVG -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.75s.784-1.75 1.75-1.75 1.75.79 1.75 1.75-.783 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.366-4-3.235-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.456v6.779z"/></svg>
+                </a>
+                <a href="https://twitter.com/yourprofile" target="_blank" class="icon-link p-3 bg-white rounded-full shadow-lg border border-gray-200 text-gray-500 hover:text-primary-blue">
+                    <!-- X/Twitter Icon SVG -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.795-1.574 2.164-2.722-.951.564-2.005.974-3.127 1.195-.89-.951-2.152-1.554-3.57-1.554-2.715 0-4.92 2.206-4.92 4.92 0 .385.043.76.127 1.124-4.093-.205-7.722-2.162-10.151-5.124-.424.722-.66 1.564-.66 2.463 0 1.706.868 3.21 2.188 4.093-.807-.026-1.566-.247-2.23-.614v.06c0 2.376 1.69 4.364 3.93 4.825-.412.112-.843.17-1.287.17-.315 0-.622-.03-.92-.087.625 1.956 2.43 3.376 4.57 3.415-1.686 1.321-3.816 2.111-6.136 2.111-.401 0-.799-.023-1.19-.07 2.18 1.393 4.764 2.21 7.54 2.21 9.043 0 14-7.49 14-14.93v-.685c.969-.699 1.815-1.56 2.479-2.556z"/></svg>
+                </a>
+                <!-- GitHubやNoteなど、必要に応じて追加 -->
+            </div>
+
+            <!-- vCardダウンロードボタン (連絡先をスマホに一括登録) -->
+            <div class="pt-6">
+                <!-- vCardファイルは別途作成が必要ですが、ボタンとして機能させます -->
+                <a href="#" onclick="alert('vCard (連絡先ファイル)のダウンロード機能は、別途サーバーサイドでのファイル生成が必要です。')" class="w-full block text-center bg-primary-blue text-white py-3 rounded-lg font-bold shadow-lg hover:bg-blue-600 transition">
+                    連絡先 (vCard) をダウンロード
+                </a>
+            </div>
+
+        </main>
+        
+        <!-- 3. フッター -->
+        <footer class="text-center pt-6 text-xs text-gray-400 border-t border-gray-100 mt-4">
+            <p>&copy; 2024 Your Business Profile. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+</body>
+</html>
